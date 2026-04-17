@@ -43,4 +43,13 @@ prediksi_stok.input['harga_per_item'] = 25000
 prediksi_stok.input['profit'] = 3500000
 
 prediksi_stok.compute()
-print(f"Rekomendasi Jumlah Stok Makanan : {prediksi_stok.output['stok_makanan']:.2f} unit")
+
+hasil_stok = prediksi_stok.output['stok_makanan']
+if hasil_stok <= 600:
+    status_stok = "Sedang"
+else:
+    status_stok = "Banyak"
+
+print("=== HASIL STUDI KASUS 1 ===")
+print(f"Rekomendasi Jumlah Stok : {hasil_stok:.2f} unit")
+print(f"Status Kategori Stok    : {status_stok}")
